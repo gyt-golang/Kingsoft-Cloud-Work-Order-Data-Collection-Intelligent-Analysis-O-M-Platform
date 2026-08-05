@@ -1,0 +1,55 @@
+# ==================== Python / Build ====================
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+build/
+dist/
+*.spec.bak
+
+# ==================== IDE ====================
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ==================== Claude ====================
+.claude/
+
+# ==================== 爬取产物（含内部工单数据，不可上传） ====================
+chat_messages/
+all_messages.json
+groups_list.json
+
+# ==================== 知识库数据（含内部工单数据，不可上传） ====================
+星流知识库_*.json
+星流.xlsx
+优化报告.md
+星流知识库训练报告_最终版.md
+
+# ==================== 分析报告样本（含内部工单数据，不可上传） ====================
+近一年*.xlsx
+DNSKGW*.xlsx
+
+# ==================== 大体积二进制 / 模型权重 ====================
+models.zip
+models/models--BAAI--bge-small-zh-v1.5/blobs/
+models/models--BAAI--bge-small-zh-v1.5/.locks/
+models/models--BAAI--bge-small-zh-v1.5/snapshots/*/model.safetensors
+models/CACHEDIR.TAG
+vc_redist.x64.exe
+
+# ==================== 旧版/中间版文档 ====================
+工单数据爬取与智能分析项目文档.docx
+工单自动化采集与知识库同步系统_项目说明_自动化运维方向.docx
+金山云工单数据爬取与智能分析平台_项目文档.docx
+金山云工单数据采集与智能分析运维平台_项目文档.docx
+
+# ==================== 无关文件 ====================
+main.py
+build_project_doc.py
+build_fused_doc.py
+
+# ==================== OS ====================
+.DS_Store
+Thumbs.db
