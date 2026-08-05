@@ -1,9 +1,11 @@
-# 工单数据采集与智能分析运维平台
+# TicketOps
 
-> 从模拟人工到无人值守 —— 自动化采集 · 定时同步 · 分类分析 · 知识库构建 端到端 DevOps 平台
+> 工单运维平台 —— 从模拟人工到无人值守的自动化采集 · 定时同步 · 分类分析 · 知识库构建 端到端 DevOps 平台
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://python.org)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**TicketOps** = **Ticket**（工单）+ **Ops**（运维），以 *Ops 风格命名，直白表达"工单 × 运维自动化"的定位。
 
 ---
 
