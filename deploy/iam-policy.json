@@ -1,0 +1,57 @@
+{
+  "Version": "2015-11-01",
+  "Statement": [
+    {
+      "Sid": "StarflowAPIAccess",
+      "Effect": "Allow",
+      "Action": [
+        "starflow:InvokeModel",
+        "starflow:GetModel",
+        "starflow:ListModels"
+      ],
+      "Resource": [
+        "krn:ksyun:starflow::${accountId}:model/glm-5.1"
+      ]
+    },
+    {
+      "Sid": "TicketSystemReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ticket:ListTickets",
+        "ticket:GetTicket",
+        "ticket:GetChatMessages"
+      ],
+      "Resource": [
+        "krn:ksyun:ticket::${accountId}:ticket/*"
+      ]
+    },
+    {
+      "Sid": "KECInstanceManage",
+      "Effect": "Allow",
+      "Action": [
+        "kec:DescribeInstances",
+        "kec:RebootInstance",
+        "kec:StartInstance",
+        "kec:StopInstance"
+      ],
+      "Resource": [
+        "krn:ksyun:kec::${accountId}:instance/${manageInstanceId}",
+        "krn:ksyun:kec::${accountId}:instance/${inferenceInstanceId}"
+      ]
+    },
+    {
+      "Sid": "DenyExportRawTicket",
+      "Effect": "Deny",
+      "Action": [
+        "ticket:ExportTickets",
+        "ticket:DownloadAttachment"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "ksc:NetworkBound": "intranet"
+        }
+      }
+    }
+  ]
+}

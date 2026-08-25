@@ -1,0 +1,27 @@
+# 管理节点（管理节点 manage node）：工单采集 / 定时同步 / 脱敏审计
+# 职责：每日定时拉取工单 → 脱敏 → 格式化 → 向量化入库；不承载 LLM 推理。
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# 系统依赖
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc g++ openssh-client cron \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+# 审计日志目录
+RUN mkdir -p /app/audit_logs /app/chat_messages
+
+# 健康检查
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9101/health', timeout=3)" || exit 1
+
+EXPOSE 9101
+
+# 启动管理节点：定时同步守护 + 健康检查服务（9101）
+CMD ["python", "-c", "import health_server, sync_pipeline, threading; health_server.run_in_thread(port=9101); sync_pipeline.run_once(); import time; [time.sleep(86400)]"]

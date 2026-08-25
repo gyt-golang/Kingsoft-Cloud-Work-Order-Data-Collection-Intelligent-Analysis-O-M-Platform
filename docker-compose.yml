@@ -1,0 +1,50 @@
+# 星流运维智能体 双节点容器编排
+# 管理节点（manage）：工单采集/定时同步/脱敏审计  —— 部署于内网管理区
+# 推理节点（inference）：bge 检索 + GLM-5.1 RAG + OpenClaw 机器人 —— 部署于推理区
+version: "3.8"
+
+services:
+  manage:
+    build:
+      context: .
+      dockerfile: Dockerfile.manager
+    container_name: starflow-manage
+    restart: unless-stopped
+    ports:
+      - "9101:9101"          # 管理节点健康检查
+    environment:
+      - TICKETHUB_API_BASE=${TICKETHUB_API_BASE}
+      - TICKETHUB_TOKEN=${TICKETHUB_TOKEN}
+      - AUDIT_DIR=/app/audit_logs
+    volumes:
+      - ./audit_logs:/app/audit_logs
+      - ./chat_messages:/app/chat_messages
+      - ./knowledge_base_optimized.json:/app/knowledge_base_optimized.json
+    networks:
+      - starflow_net
+
+  inference:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: starflow-inference
+    restart: unless-stopped
+    ports:
+      - "9100:9100"          # 推理服务 + /metrics
+    environment:
+      - STARFLOW_API_BASE=${STARFLOW_API_BASE}
+      - STARFLOW_API_KEY=${STARFLOW_API_KEY}
+      - GLM_MODEL=${GLM_MODEL:-glm-5.1}
+      - KB_FILE=/app/knowledge_base_optimized.json
+      - MODEL_CACHE_DIR=/app/models
+    volumes:
+      - ./models:/app/models
+      - ./knowledge_base_optimized.json:/app/knowledge_base_optimized.json
+    depends_on:
+      - manage
+    networks:
+      - starflow_net
+
+networks:
+  starflow_net:
+    driver: bridge

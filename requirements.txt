@@ -1,0 +1,16 @@
+requests>=2.31
+flask>=3.0
+apscheduler>=3.10
+paramiko>=3.4
+sentence-transformers>=2.7
+numpy>=1.26
+scikit-learn>=1.4
+openpyxl>=3.1
+pandas>=2.2
+selenium>=4.15
+pyautogui>=0.9.54
+pynput>=1.7
+customtkinter>=5.2
+darkdetect>=0.8
+pyinstaller>=6.3
+prometheus_client>=0.20
